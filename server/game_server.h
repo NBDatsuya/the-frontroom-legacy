@@ -14,32 +14,34 @@
 #include <sys/time.h>
 #include <sys/types.h>
 
-
 #define MAX_PLAYERS 5
 #define MAX_EVENTS 10
 
-//Prtcl Message
+// Prtcl Message
 
 #define MSG_FULL "F"
 #define MSG_RE "RE"
 
 #define IGNORE_PIPE() signal(SIGPIPE, SIG_IGN)
 
-typedef struct player_info{
+typedef struct player_info
+{
     char name[17];
     char sign;
     char server_ip[17];
-}PLAYER;
+} PLAYER;
 
-typedef struct player_fd{
+typedef struct player_fd
+{
     PLAYER data;
     int fd;
-}PLAYER_FD;
+} PLAYER_FD;
 
-typedef struct msg{
+typedef struct msg
+{
     char cmd[4];
     char content[60];
-}MSG;
+} MSG;
 
 #define MSG_LEN sizeof(MSG)
 
@@ -53,13 +55,12 @@ int init_socket(int *, char *);
 
 void setnonblocking(int fd);
 
-
 /* App prtcl handling functions*/
 
 void init_player();
 
 /// @brief Msg handler
-/// @param sockfd Socket fd 
+/// @param sockfd Socket fd
 /// @param buf Msg
 /// @return 0=end
 void handler(int);
@@ -71,7 +72,7 @@ void brc_plist();
 /* App prtcl output functions*/
 
 void alrd_msg(MSG *);
-void exit_msg(MSG *, const char []);
-void move_msg(MSG *, int , int );
+void exit_msg(MSG *, const char[]);
+void move_msg(MSG *, int, int);
 void result_msg(MSG *, const char[]);
-void pinfo_msg(MSG *, PLAYER_FD*);
+void pinfo_msg(MSG *, PLAYER_FD *);
